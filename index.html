@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b2a4a">
+<title>Vers de Terre — Bataille vermine</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="hud">
+  <div id="topbar">
+    <button id="btn-menu" class="hbtn" title="Menu">☰</button>
+    <div id="teams"></div>
+    <button id="btn-sound" class="hbtn" title="Son">🔊</button>
+  </div>
+  <div id="topcenter">
+    <div id="hud-timer">30</div>
+    <div id="hud-wind">Vent →</div>
+  </div>
+
+  <div id="banner"></div>
+  <div id="hint"></div>
+
+  <div id="joyvisual"><div id="joyknob"></div></div>
+
+  <div id="controls">
+    <div id="ctl-col-left">
+      <button id="btn-weapons" class="cbtn small">🎒<span>Armes</span></button>
+      <button id="btn-skip" class="cbtn small">⏭<span>Passer</span></button>
+    </div>
+    <div id="ctl-col-right">
+      <button id="btn-jump" class="cbtn small">⬆️<span>Saut</span></button>
+      <button id="btn-fire" class="cbtn big">🔥<span>TIR</span></button>
+    </div>
+  </div>
+
+  <div id="weapons" class="panel hidden"></div>
+</div>
+
+<div id="menu" class="overlay">
+  <div class="panel-card">
+    <h1>🪱 Vers de Terre</h1>
+    <p class="tagline">Bataille vermine au tour par tour</p>
+    <div class="opt">
+      <span class="opt-label">Vers par équipe</span>
+      <div class="opt-btns" id="opt-worms">
+        <button data-v="2">2</button><button data-v="3" class="sel">3</button><button data-v="4">4</button>
+      </div>
+    </div>
+    <div class="opt">
+      <span class="opt-label">Équipes</span>
+      <div class="opt-btns" id="opt-teams">
+        <button data-v="2" class="sel">2</button><button data-v="3">3</button>
+      </div>
+    </div>
+    <div class="opt">
+      <span class="opt-label">Difficulté IA</span>
+      <div class="opt-btns" id="opt-diff">
+        <button data-v="0">Facile</button><button data-v="1" class="sel">Normal</button><button data-v="2">Difficile</button>
+      </div>
+    </div>
+    <button id="btn-play">▶ JOUER</button>
+    <p class="help">Glisse à gauche = marcher · Glisse à droite = viser · Maintiens 🔥 = puissance</p>
+  </div>
+</div>
+
+<div id="pause" class="overlay hidden">
+  <div class="panel-card">
+    <h2>⏸ Pause</h2>
+    <button id="btn-resume">Reprendre</button>
+    <button id="btn-restart">Recommencer</button>
+    <button id="btn-quit">Menu principal</button>
+  </div>
+</div>
+
+<div id="gameover" class="overlay hidden">
+  <div class="panel-card">
+    <h2 id="go-title">Victoire !</h2>
+    <p id="go-sub"></p>
+    <button id="btn-again">Rejouer</button>
+    <button id="btn-menu2">Menu principal</button>
+  </div>
+</div>
+
+<div id="rotate" class="overlay">
+  <div class="panel-card">
+    <h2>🔄 Tourne ton écran</h2>
+    <p>Ce jeu se joue en mode paysage.</p>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
